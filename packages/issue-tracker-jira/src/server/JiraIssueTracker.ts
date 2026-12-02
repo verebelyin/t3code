@@ -23,14 +23,13 @@ import type {
 } from "@t3tools/source-control-core/server/IssueTracker";
 
 import { adfToMarkdown, hasUnwritableContent, markdownToAdf } from "./adf.ts";
-import { JIRA_HOST, parseJiraIssueUrl } from "../shared/issueUrl.ts";
 import * as JiraApi from "./JiraApi.ts";
 
 const DESCRIPTOR: StandaloneIssueTrackerDescriptor = {
   tracker: JiraApi.KIND,
   displayName: "Jira",
   // Every Jira Cloud site; the one this server reads is part of the saved credential.
-  host: JIRA_HOST,
+  host: "atlassian.net",
   scopeNoun: "project",
   credential: {
     label: "API token",
@@ -41,6 +40,16 @@ const DESCRIPTOR: StandaloneIssueTrackerDescriptor = {
     ],
   },
 };
+
+/** `https://<site>.atlassian.net/browse/<PROJECT>-<n>`, keeping the site as the workspace. */
+export function parseJiraIssueUrl(url: URL) {
+  const site = url.hostname.toLowerCase();
+  if (url.protocol !== "https:" || !site.endsWith(`.${DESCRIPTOR.host}`)) return null;
+  const [, resource, key] = url.pathname.split("/");
+  if (resource !== "browse" || key === undefined) return null;
+  const scope = /^([A-Z][A-Z0-9_]*)-[1-9][0-9]*$/.exec(key)?.[1];
+  return scope === undefined ? null : { host: DESCRIPTOR.host, workspace: site, scope, key };
+}
 
 /** No reactions or development panel: Jira Cloud's public API serves neither. */
 const CAPABILITIES: IssueCapabilities = {
@@ -54,6 +63,7 @@ const CAPABILITIES: IssueCapabilities = {
   linkedPullRequests: false,
   events: true,
   search: true,
+  internalComments: true,
 };
 
 const EVERYTHING: IssueViewerPermissions = {
@@ -146,6 +156,7 @@ function toComment(comment: JiraApi.JiraComment, issueUrl: string): IssueComment
     body: adfToMarkdown(comment.body),
     createdAt: iso(comment.created),
     url: `${issueUrl}?focusedCommentId=${comment.id}`,
+    ...(comment.jsdPublic === false ? { internal: true } : {}),
   };
 }
 
@@ -264,6 +275,17 @@ export const make: Effect.Effect<StandaloneIssueTrackerApi, never, JiraApi.JiraA
       return key;
     });
 
+    const assignableBeyondPages = Effect.fn("JiraIssueTracker.assignableBeyondPages")(function* (
+      project: string,
+      named: string,
+    ) {
+      const byName = (yield* jira.findUsers(named)).find((user) => matchesUser(user, named));
+      // A picker search past the pages read sends an account id, which user search does not match.
+      if (byName !== undefined || /[\s@]/u.test(named)) return byName;
+      const { users } = yield* jira.assignable(project, { accountId: named });
+      return users.find((user) => user.accountId === named);
+    });
+
     /** The account a client named by display name, email or id, among those the project assigns. */
     const accountId = Effect.fn("JiraIssueTracker.accountId")(function* (
       operation: string,
@@ -275,12 +297,12 @@ export const make: Effect.Effect<StandaloneIssueTrackerApi, never, JiraApi.JiraA
       if (rest.length > 0) {
         return yield* JiraApi.fail(operation, "failed", "A Jira issue has one assignee at most.");
       }
-      const { users, truncated } = yield* jira.assignable(projectKey(scope));
+      const project = projectKey(scope);
+      const { users } = yield* jira.assignable(project);
+      // Jira hides users after paging, so the pages read never prove someone is missing.
       const found =
         users.find((user) => matchesUser(user, first)) ??
-        (truncated
-          ? (yield* jira.findUsers(first)).find((user) => matchesUser(user, first))
-          : undefined);
+        (yield* assignableBeyondPages(project, first));
       if (found === undefined) {
         return yield* JiraApi.fail(
           operation,
@@ -312,7 +334,8 @@ export const make: Effect.Effect<StandaloneIssueTrackerApi, never, JiraApi.JiraA
         }).pipe(
           Effect.map(([me, projects]) => ({
             account: me.displayName?.trim() || me.emailAddress?.trim() || me.accountId,
-            workspace: URL.parse(JiraApi.siteOrigin(credential.fields["site"] ?? "") ?? "")?.host,
+            workspace: URL.parse(JiraApi.siteOrigin(credential.fields["site"] ?? "") ?? "")
+              ?.hostname,
             scopes: projects.flatMap((project) =>
               project.key.trim() && project.name.trim()
                 ? [{ key: project.key, name: project.name }]
@@ -406,6 +429,9 @@ export const make: Effect.Effect<StandaloneIssueTrackerApi, never, JiraApi.JiraA
                 },
           states: toStates(issue),
           comments: page.comments.map((comment) => toComment(comment, summary.url)),
+          ...(issue.fields.project?.projectTypeKey === "service_desk"
+            ? { commentAudiences: true }
+            : {}),
           commentsCursor: page.total > page.comments.length ? String(page.comments.length) : null,
           events: toEvents(issue.changelog?.histories ?? []),
           linkedPullRequests: [],
@@ -462,7 +488,7 @@ export const make: Effect.Effect<StandaloneIssueTrackerApi, never, JiraApi.JiraA
 
       comment: Effect.fn("JiraIssueTracker.comment")(function* (input) {
         const key = yield* requireProjectKey("comment", input);
-        yield* jira.addComment(key, markdownToAdf(input.body));
+        yield* jira.addComment(key, markdownToAdf(input.body), input.audience);
       }),
 
       update: Effect.fn("JiraIssueTracker.update")(function* (input) {
@@ -473,7 +499,7 @@ export const make: Effect.Effect<StandaloneIssueTrackerApi, never, JiraApi.JiraA
             return yield* JiraApi.fail(
               "update",
               "failed",
-              "This description holds attachments, mentions or panels that would be lost. Edit it in Jira.",
+              "This description holds formatting Markdown cannot keep, such as attachments, mentions, panels or colored text. Edit it in Jira.",
             );
           }
         }
@@ -495,9 +521,18 @@ export const make: Effect.Effect<StandaloneIssueTrackerApi, never, JiraApi.JiraA
         const key = yield* requireProjectKey("setState", input);
         const issue = yield* jira.getIssue(key);
         if (issue.fields.status.name === input.state) return;
-        const wanted = (issue.transitions ?? []).find(
-          (transition) => transition.to.name === input.state,
-        );
+        const transitions = issue.transitions ?? [];
+        // A move's own name picks one of several that reach the same status (Resolve, Cancel).
+        const named = transitions.find((transition) => transition.name === input.state);
+        const reaching = transitions.filter((transition) => transition.to.name === input.state);
+        if (named === undefined && reaching.length > 1) {
+          return yield* JiraApi.fail(
+            "setState",
+            "failed",
+            `Several moves reach "${input.state}": ${reaching.map((transition) => `"${transition.name}"`).join(", ")}. Name the move to make.`,
+          );
+        }
+        const wanted = named ?? reaching[0];
         if (wanted === undefined) {
           return yield* JiraApi.fail(
             "setState",
@@ -509,14 +544,26 @@ export const make: Effect.Effect<StandaloneIssueTrackerApi, never, JiraApi.JiraA
       }),
 
       listCandidates: (input) =>
-        Effect.all([jira.labels, jira.assignable(projectKey(input.scope))], {
-          concurrency: 2,
-        }).pipe(
+        Effect.all(
+          [
+            // A person search does not need the label catalogue.
+            input.query === undefined
+              ? jira.labels
+              : Effect.succeed({ names: [], truncated: false }),
+            jira.assignable(
+              projectKey(input.scope),
+              input.query === undefined ? undefined : { query: input.query },
+            ),
+          ],
+          { concurrency: 2 },
+        ).pipe(
           Effect.map(([labels, people]) => ({
             labels: labels.names.flatMap((name) =>
               name.trim() ? [{ name, color: null, description: null }] : [],
             ),
             assignees: people.users.map((user) => ({ ...toActor(user), id: user.accountId })),
+            // Jira filters each assignable page after reading it, so no page shows the list ended.
+            assigneeSearch: true,
             truncated: labels.truncated || people.truncated,
           })),
         ),

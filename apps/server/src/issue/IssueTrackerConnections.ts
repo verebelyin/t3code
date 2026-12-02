@@ -35,6 +35,8 @@ import {
 } from "./IssueTrackerHostLive.ts";
 import * as IssueTrackerRegistry from "./IssueTrackerRegistry.ts";
 
+const decoder = new TextDecoder();
+
 export class IssueTrackerConnections extends Context.Service<
   IssueTrackerConnections,
   {
@@ -209,6 +211,7 @@ const make = Effect.gen(function* () {
     accountId: IssueTrackerAccountId | null,
     credential: IssueTrackerCredential,
   ) {
+    const wanted = decoder.decode(encodeIssueTrackerCredential(credential));
     const saved = yield* bindings.listAccounts.pipe(
       Effect.mapError(secretFailure(api.kind, "The saved accounts could not be read.")),
     );
@@ -222,15 +225,7 @@ const make = Effect.gen(function* () {
       const stored = yield* secrets
         .get(issueTrackerSecretName(api.kind, other))
         .pipe(Effect.mapError(secretFailure(api.kind, "The stored credential could not be read.")));
-      if (Option.isNone(stored)) continue;
-      const held = decodeIssueTrackerCredential(stored.value);
-      const keys = Object.keys(credential.fields);
-      if (
-        held.token === credential.token &&
-        Object.keys(held.fields).length === keys.length &&
-        keys.every((key) => held.fields[key] === credential.fields[key])
-      )
-        return true;
+      if (Option.isSome(stored) && decoder.decode(stored.value) === wanted) return true;
     }
     return false;
   });
