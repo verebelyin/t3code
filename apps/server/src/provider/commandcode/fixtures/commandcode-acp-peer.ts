@@ -3,12 +3,12 @@
 import * as NodeReadline from "node:readline";
 
 if (process.argv.includes("--version")) {
-  process.stdout.write(`${process.env.T3_COMMANDCODE_TEST_VERSION ?? "1.74.0"}\n`);
+  process.stdout.write(`${process.env.T3_COMMANDCODE_TEST_VERSION ?? "1.93.6"}\n`);
   process.exit(0);
 }
 if (process.argv.includes("status")) {
   const authenticated = process.env.T3_COMMANDCODE_TEST_AUTH !== "false";
-  process.stdout.write(`${JSON.stringify({ authenticated, version: "1.74.0" })}\n`);
+  process.stdout.write(`${JSON.stringify({ authenticated, version: "1.93.6" })}\n`);
   process.exit(authenticated ? 0 : 1);
 }
 

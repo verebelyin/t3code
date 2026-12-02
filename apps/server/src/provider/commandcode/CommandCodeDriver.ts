@@ -56,7 +56,8 @@ import { makeCommandCodeAdapterV2 } from "./CommandCodeAdapter.ts";
 import { commandCodeUsageReader } from "./CommandCodeUsage.ts";
 
 const DRIVER = ProviderDriverKind.make(COMMAND_CODE_DRIVER_KIND);
-const MINIMUM_VERSION = "1.74.0";
+// 1.93.6: `cmd acp` reports each turn's own tokens in PromptResponse.usage.
+const MINIMUM_VERSION = "1.93.6";
 const PRESENTATION = {
   displayName: "Command Code",
   badgeLabel: "Early Access",
@@ -104,11 +105,14 @@ export function parseCommandCodeStatus(stdout: string) {
 }
 
 export function commandCodeVersionAtLeast(version: string): boolean {
-  const match = /^(\d+)\.(\d+)\.(\d+)$/.exec(version);
-  if (!match) return false;
-  const major = Number(match[1]);
-  const minor = Number(match[2]);
-  return major > 1 || (major === 1 && (minor > 74 || (minor === 74 && Number(match[3]) >= 0)));
+  const parts = /^(\d+)\.(\d+)\.(\d+)$/.exec(version)?.slice(1).map(Number);
+  if (!parts) return false;
+  const minimum = MINIMUM_VERSION.split(".").map(Number);
+  for (const [index, part] of parts.entries()) {
+    const floor = minimum[index] ?? 0;
+    if (part !== floor) return part > floor;
+  }
+  return true;
 }
 
 function slashCommands(

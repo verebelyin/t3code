@@ -127,6 +127,8 @@ function makeCommandCodeAcpAdapterFlavor(options: CommandCodeAdapterV2Options): 
     capabilities: CommandCodeProviderCapabilitiesV2,
     // The CLI accepts image blocks; the old adapter always sent them.
     supportsImagePrompts: true,
+    // Since 1.93.6 (the minimum); the session total moved to `_meta.sessionUsage`.
+    reportsPerTurnPromptUsage: true,
     makeRuntime: ({ runtimePolicy: _runtimePolicy, processEnvironment, ...input }) =>
       makeCommandCodeAcpRuntime({
         ...input,

@@ -80,6 +80,11 @@ reasoned disable comment instead of an entry in upstream's proper-noun list.
   `listManageableSettings` (`policy/managedSettings.ts`) keeps nullable settings
   whole. Upstream tests that read these defaults compare against
   `DEFAULT_SERVER_SETTINGS`, or carry a `// Fork:` line.
+- Jira (upstream's tracker since #38003): `JiraApi.ts` routes service-account
+  emails through Atlassian's API gateway (`isServiceAccount`, `cloudIdOf`).
+  `client-runtime/src/issueLinks.ts` also parses Jira chat links through the
+  fork file `issue-tracker-jira/src/shared/issueUrl.ts`, a client-safe copy of
+  upstream's `parseJiraIssueUrl`.
 - `orchestrationV2.ts` — `usage` on `OrchestrationV2Subagent`.
 - `Orchestrator.ts` — `modelSelection` on app-owned tasks and the usage roll-up
   in `finalizeAppOwnedSubagentTask`, which reads the child run's attempts and

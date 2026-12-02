@@ -102,13 +102,14 @@ function checkInstance(input: {
 }
 
 describe("Command Code driver version gate", () => {
-  it("accepts ACP versions at or above 1.74.0", () => {
-    expect(commandCodeVersionAtLeast("1.74.0")).toBe(true);
-    expect(commandCodeVersionAtLeast("1.74.1")).toBe(true);
+  it("accepts versions at or above 1.93.6", () => {
+    expect(commandCodeVersionAtLeast("1.93.6")).toBe(true);
+    expect(commandCodeVersionAtLeast("1.94.0")).toBe(true);
     expect(commandCodeVersionAtLeast("2.0.0")).toBe(true);
   });
 
-  it("rejects versions before ACP support", () => {
+  it("rejects versions before per-turn ACP usage", () => {
+    expect(commandCodeVersionAtLeast("1.93.5")).toBe(false);
     expect(commandCodeVersionAtLeast("1.73.9")).toBe(false);
     expect(commandCodeVersionAtLeast("1.0.0")).toBe(false);
   });
@@ -155,9 +156,9 @@ describe("Command Code driver lifecycle", () => {
   it.effect("incompatible CLIs do not attempt ACP", () =>
     Effect.gen(function* () {
       const result = yield* checkInstance({
-        environment: { T3_COMMANDCODE_TEST_VERSION: "1.73.9" },
+        environment: { T3_COMMANDCODE_TEST_VERSION: "1.93.5" },
       });
-      expect(result.initial.message).toContain("1.74.0");
+      expect(result.initial.message).toContain("1.93.6");
       expect(result.calls.some((call) => call.args[0] === "acp")).toBe(false);
     }),
   );

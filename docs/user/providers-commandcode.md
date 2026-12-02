@@ -10,7 +10,7 @@ npm install -g command-code
 command-code login
 ```
 
-T3 Code requires Command Code 1.74.0 or newer. Open **Settings → Providers** in
+T3 Code requires Command Code 1.93.6 or newer. Open **Settings → Providers** in
 the web or desktop app, select your environment, and add a **Command Code**
 instance. If the executable is not on the server's `PATH`, set its **Binary path**.
 
