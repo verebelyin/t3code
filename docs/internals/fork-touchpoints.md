@@ -57,7 +57,7 @@ reasoned disable comment instead of an entry in upstream's proper-noun list.
   `"commandcode"` in `UsageProviderKind` (`contracts/src/usage.ts`),
   `client-runtime/src/providerClients.ts`, `KNOWN_DRIVERS` in
   `policy/managedProviders.ts`, `settingsSearch.ts`, the exhaustive
-  web and mobile `usageProviders.ts` tables, and the provider lists in
+  web, mobile and mobile-nitro `usageProviders.ts` tables (and nitro's `usageColors.ts`), and the provider lists in
   `docs/user/install.md` and `permission-modes.md`.
 - `ChatComposer.tsx` passes the instance's `usageLimits` to
   `ComposerFooterPrimaryActions`, which renders `<RateLimitMeter />`
@@ -92,7 +92,8 @@ reasoned disable comment instead of an entry in upstream's proper-noun list.
   `updateClaudeSubagentNode`.
 - `BitbucketApi.ts` — `anonymous` on the two response errors, set in
   `responseError`, and no host pause for an anonymous 429 in `throttled`;
-  `BitbucketPullRequestProvider.ts` — the first line of `bitbucketProviderFailure`.
+  `BitbucketPullRequestProvider.ts` — the first line of `bitbucketProviderFailure`,
+  exported for its fork test.
 - `ThreadTerminalDrawer.tsx` — the single-terminal action buttons sit in a row
   above the terminal; upstream floats them over its top-right corner.
 - `SubagentTooltipContent.tsx` (`<SubagentTokenUsageLine />`), `V2LifecycleRow.tsx`,

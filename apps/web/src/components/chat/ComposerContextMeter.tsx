@@ -1,5 +1,6 @@
 import type { ContextWindowSnapshot } from "@t3tools/client-runtime/state/context-window";
 
+import { useFormattingLocale } from "../../i18n/I18nProvider";
 import { formatContextWindowTokens } from "../../lib/contextWindow";
 import { cn } from "../../lib/utils";
 import { Tooltip, TooltipPopup, TooltipTrigger } from "../ui/tooltip";
@@ -12,6 +13,7 @@ export type ComposerContextMeterUsage = ContextWindowSnapshot | null;
 
 /** Fork: the thread's context window as a ring in the composer; upstream keeps it in thread details. */
 export function ComposerContextMeter({ usage }: { readonly usage: ComposerContextMeterUsage }) {
+  const formattingLocale = useFormattingLocale();
   if (!usage) return null;
   const maxTokens = usage.maxTokens != null && usage.maxTokens > 0 ? usage.maxTokens : null;
   const used =
@@ -22,7 +24,7 @@ export function ComposerContextMeter({ usage }: { readonly usage: ComposerContex
   const summary =
     used !== null
       ? `Context: ${used}% used`
-      : `Context: ${formatContextWindowTokens(usage.usedTokens)} tokens used`;
+      : `Context: ${formatContextWindowTokens(usage.usedTokens, formattingLocale)} tokens used`;
   return (
     <Tooltip>
       <TooltipTrigger

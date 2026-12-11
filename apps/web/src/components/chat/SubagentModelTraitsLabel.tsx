@@ -9,6 +9,7 @@ import type {
 import { scopeThreadRef } from "@t3tools/client-runtime/environment";
 
 import { useQuietThreadShell } from "../../state/entities";
+import { useFormattingLocale } from "../../i18n/I18nProvider";
 import { serverEnvironment } from "../../state/server";
 import {
   formatSubagentTokenBreakdown,
@@ -58,11 +59,12 @@ export interface SubagentTokenUsageLineProps {
 
 /** Fork: tokens a subagent spent, in its hover card. */
 export function SubagentTokenUsageLine({ usage }: SubagentTokenUsageLineProps) {
+  const locale = useFormattingLocale();
   if (!usage) return null;
-  const breakdown = formatSubagentTokenBreakdown(usage);
+  const breakdown = formatSubagentTokenBreakdown(usage, locale);
   return (
     <div className="flex min-w-0 items-center justify-between gap-4 text-foreground/75">
-      <span className="tabular-nums">{formatSubagentTokens(usage)}</span>
+      <span className="tabular-nums">{formatSubagentTokens(usage, locale)}</span>
       {breakdown ? <span className="min-w-0 truncate tabular-nums">{breakdown}</span> : null}
     </div>
   );

@@ -230,7 +230,8 @@ export function normalizeCommandCodeSessionUpdate(
     const decoded = Option.getOrUndefined(
       decodeToolCallContent(sanitizeToolValue(entry, contentBudget, 0)),
     );
-    return decoded === undefined ? [] : [decoded];
+    // ACP v1 subagent `session` content has no compat shape.
+    return decoded === undefined || decoded.type === "session" ? [] : [decoded];
   });
   const meta = sanitizeCommandCodeToolPayload(update._meta);
   return {

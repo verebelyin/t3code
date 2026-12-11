@@ -51,12 +51,18 @@ export function resolveSubagentModelTraits(input: {
 }
 
 /** Fork: "42k tok", or "~42k tok" when only a context-size reading exists. */
-export function formatSubagentTokens(usage: SubagentTokenUsage): string {
-  return `${usage.approximate ? "~" : ""}${formatContextWindowTokens(usage.totalTokens)} tok`;
+export function formatSubagentTokens(
+  usage: SubagentTokenUsage,
+  locale: string | undefined,
+): string {
+  return `${usage.approximate ? "~" : ""}${formatContextWindowTokens(usage.totalTokens, locale)} tok`;
 }
 
 /** Fork: "in 1.5k · out 300 · cached 600", or null when only a total is known. */
-export function formatSubagentTokenBreakdown(usage: SubagentTokenUsage): string | null {
+export function formatSubagentTokenBreakdown(
+  usage: SubagentTokenUsage,
+  locale: string | undefined,
+): string | null {
   const parts = (
     [
       ["in", usage.inputTokens],
@@ -65,7 +71,7 @@ export function formatSubagentTokenBreakdown(usage: SubagentTokenUsage): string 
     ] as const
   )
     .filter(([, count]) => count !== undefined)
-    .map(([label, count]) => `${label} ${formatContextWindowTokens(count ?? null)}`);
+    .map(([label, count]) => `${label} ${formatContextWindowTokens(count ?? null, locale)}`);
   return parts.length > 0 ? parts.join(" · ") : null;
 }
 

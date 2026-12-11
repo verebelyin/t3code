@@ -86,22 +86,27 @@ describe("summarizeSubagentModels", () => {
 
 describe("subagent token labels", () => {
   it("compacts totals and marks approximate readings", () => {
-    expect(formatSubagentTokens({ totalTokens: 950, approximate: false })).toBe("950 tok");
-    expect(formatSubagentTokens({ totalTokens: 42_130, approximate: false })).toBe("42k tok");
-    expect(formatSubagentTokens({ totalTokens: 4_200, approximate: true })).toBe("~4.2k tok");
-    expect(formatSubagentTokens({ totalTokens: 1_500_000, approximate: false })).toBe("1.5m tok");
+    expect(formatSubagentTokens({ totalTokens: 950, approximate: false }, "en")).toBe("950 tok");
+    expect(formatSubagentTokens({ totalTokens: 42_130, approximate: false }, "en")).toBe("42k tok");
+    expect(formatSubagentTokens({ totalTokens: 4_200, approximate: true }, "en")).toBe("~4.2k tok");
+    expect(formatSubagentTokens({ totalTokens: 1_500_000, approximate: false }, "en")).toBe(
+      "1.5m tok",
+    );
   });
 
   it("breaks down input, output, and cached tokens when known", () => {
     expect(
-      formatSubagentTokenBreakdown({
-        totalTokens: 1_800,
-        inputTokens: 1_500,
-        outputTokens: 300,
-        cachedInputTokens: 600,
-        approximate: false,
-      }),
+      formatSubagentTokenBreakdown(
+        {
+          totalTokens: 1_800,
+          inputTokens: 1_500,
+          outputTokens: 300,
+          cachedInputTokens: 600,
+          approximate: false,
+        },
+        "en",
+      ),
     ).toBe("in 1.5k · out 300 · cached 600");
-    expect(formatSubagentTokenBreakdown({ totalTokens: 10, approximate: true })).toBeNull();
+    expect(formatSubagentTokenBreakdown({ totalTokens: 10, approximate: true }, "en")).toBeNull();
   });
 });
