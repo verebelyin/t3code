@@ -74,19 +74,3 @@ export function formatSubagentTokenBreakdown(
     .map(([label, count]) => `${label} ${formatContextWindowTokens(count ?? null, locale)}`);
   return parts.length > 0 ? parts.join(" · ") : null;
 }
-
-/** Fork: the group header's model line: one shared "model · effort", or "N models". */
-export function summarizeSubagentModels(
-  entries: ReadonlyArray<Parameters<typeof resolveSubagentModelTraits>[0]>,
-): string | null {
-  const labels = new Set(
-    entries
-      .filter((entry) => entry.model !== null || entry.modelSelection !== undefined)
-      .map((entry) => {
-        const { modelLabel, effort } = resolveSubagentModelTraits(entry);
-        return effort ? `${modelLabel} · ${effort}` : modelLabel;
-      }),
-  );
-  if (labels.size === 0) return null;
-  return labels.size === 1 ? [...labels][0]! : `${labels.size} models`;
-}

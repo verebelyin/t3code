@@ -5,7 +5,6 @@ import {
   formatSubagentTokenBreakdown,
   formatSubagentTokens,
   resolveSubagentModelTraits,
-  summarizeSubagentModels,
 } from "./subagentModelTraits";
 
 const instanceId = ProviderInstanceId.make("commandcode_command");
@@ -70,17 +69,6 @@ describe("resolveSubagentModelTraits", () => {
     expect(resolveSubagentModelTraits({ ...base, model: "moonshotai/Kimi-K3" }).effort).toBe(
       undefined,
     );
-  });
-});
-
-describe("summarizeSubagentModels", () => {
-  it("names one shared model and counts mixed ones", () => {
-    const flash = { ...base, model: "deepseek/deepseek-v4.1-flash" };
-    expect(summarizeSubagentModels([flash, flash])).toBe("DeepSeek V4.1 Flash · High");
-    expect(summarizeSubagentModels([flash, { ...base, model: "moonshotai/Kimi-K3" }])).toBe(
-      "2 models",
-    );
-    expect(summarizeSubagentModels([{ ...base, model: null }])).toBeNull();
   });
 });
 

@@ -93,9 +93,9 @@ function checkInstance(input: {
     Effect.provide(
       TestProviderHost.layer({ cwd: process.cwd(), runBackgroundWork: false }).pipe(
         Layer.provideMerge(NodeServices.layer),
-        Layer.provideMerge(NodeCrypto.layer),
         Layer.provideMerge(IdAllocator.layer),
         Layer.provideMerge(McpProviderSessions.layer),
+        Layer.provideMerge(NodeCrypto.layer),
       ),
     ),
   );
