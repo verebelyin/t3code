@@ -226,6 +226,8 @@ import * as ThreadSearch from "./orchestration-v2/ThreadSearch.ts";
 import * as OrchestrationEventStore from "./persistence/OrchestrationEventStore.ts";
 import { userFacingDispatchErrorMessage } from "./orchestration-v2/UserFacingErrors.ts";
 import * as ProviderRegistry from "./provider/ProviderRegistry.ts";
+// Fork: skill installs.
+import * as SkillLibrary from "./skills/SkillLibrary.ts";
 import * as SecretCheck from "./secrets/SecretCheck.ts";
 import * as AcpRegistrySessions from "./provider/AcpRegistrySessions.ts";
 import * as ProviderInstanceRegistry from "./provider/ProviderInstanceRegistry.ts";
@@ -2182,6 +2184,7 @@ export const layerWsRpc = (
       const previewManager = yield* PreviewManager.PreviewManager;
       const portDiscovery = yield* PortScanner.PortDiscovery;
       const providerRegistry = yield* ProviderRegistry.ProviderRegistry;
+      const skillLibrary = yield* SkillLibrary.SkillLibrary;
       const providerInstances = yield* ProviderInstanceRegistry.ProviderInstanceRegistry;
       const acpRegistryCatalog = yield* AcpRegistrySupport.AcpRegistryCatalog;
       const acpRegistryRuntimeCoordinator =
@@ -3419,6 +3422,13 @@ export const layerWsRpc = (
               }),
             ),
           ),
+        [WS_METHODS.skillsInspect]: (input) => skillLibrary.inspect(input),
+        [WS_METHODS.skillsPreview]: (input) => skillLibrary.preview(input),
+        [WS_METHODS.skillsInstall]: (input) => skillLibrary.install(input),
+        [WS_METHODS.skillsUpdate]: (input) => skillLibrary.update(input),
+        [WS_METHODS.skillsRemove]: (input) => skillLibrary.remove(input).pipe(Effect.as({})),
+        [WS_METHODS.skillsExport]: (input) => skillLibrary.exportSkill(input),
+        [WS_METHODS.skillsImport]: (input) => skillLibrary.importSkill(input).pipe(Effect.as({})),
         [WS_METHODS.serverRefreshProviders]:
           /* Request instrumentation already owns the span; keep this helper in that context. */
           Effect.fnUntraced(function* (input) {

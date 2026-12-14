@@ -15264,6 +15264,91 @@
   "dc87902396b8ade4": "문자, 숫자, '-', '_'.",
   "251dfec07b7c3612": "이 드라이버에는 필수 구성이 없습니다. 지금 인스턴스를 추가할 수 있습니다.",
   "08fe32f007e788f1": "직접 구성",
+  "07ea434db33088b3": "소스",
+  "5b734dbf0cb37afc": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Filter ", ["count"], " skill…"],
+        "other": ["Filter ", ["count"], " skills…"]
+      }
+    ]
+  ],
+  "b093ffe5d41c1019": "스킬 필터",
+  "9dd213c5175c8eca": "모두 선택",
+  "4dcd747799c0983f": "표시된 항목 모두 선택",
+  "7b4e24b52b4cdfb2": [["total"], "개 중 ", ["selected"], "개 선택됨"],
+  "20d49aa2edfbeecd": "설명이 없습니다.",
+  "e7a920add6e3bc80": "스크립트 포함",
+  "97b9db6325ba067b": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Install ", ["count"], " skill"],
+        "other": ["Install ", ["count"], " skills"]
+      }
+    ]
+  ],
+  "e58561b4a49d318b": "설치",
+  "751f4792fb286e58": "스킬 추가",
+  "50de19ce6d3ae2c6": [
+    "Installs for every agent on ",
+    {
+      "i": 1,
+      "v": "v"
+    },
+    ", the same way",
+    " ",
+    {
+      "t": "code",
+      "i": 2,
+      "c": "npx skills add"
+    },
+    " does."
+  ],
+  "38dc18a023d29ca8": "스킬 찾기",
+  "09478c78cff17e1b": [
+    "GitHub ",
+    {
+      "t": "code",
+      "i": 1,
+      "c": "owner/repo"
+    },
+    ", git URL 또는 환경에 있는 폴더입니다."
+  ],
+  "aace94c512cd5b19": [
+    "Skills in ",
+    {
+      "i": 1,
+      "v": "v"
+    }
+  ],
+  "113805dc5b1d176e": [
+    "No skills match “",
+    {
+      "i": 1,
+      "v": "v"
+    },
+    "”."
+  ],
+  "054cde6fd8f61594": "스크립트 포함",
+  "4608565f46ce2042": [
+    "One install takes up to ",
+    {
+      "i": 1,
+      "v": "v"
+    },
+    " skills. Install the rest afterwards."
+  ],
+  "2ef953767003b232": [
+    {
+      "t": "AlertTriangleIcon",
+      "i": 1
+    },
+    " 표시는 에이전트에게 실행을 지시할 수 있는 스크립트가 포함된 스킬입니다. 신뢰할 수 있는 소스만 설치하세요."
+  ],
   "bc6f486ec0d07be1": "Bearer 토큰(선택 사항)",
   "31effb8eda96d61c": "관리 키",
   "3c5d56cf95f2d856": "기본값은 허브의 호스트 이름",
@@ -17027,7 +17112,6 @@
   "613383a88d730855": "여러 환경 연결",
   "5b94e4df777b5267": [["source"], "에서 여러 머신 연결"],
   "7a06c344a44a1337": "선택 해제",
-  "9dd213c5175c8eca": "모두 선택",
   "9a39c49efb0558f8": [
     "어떤 머신이 이미 연결되어 있는지 확인하지 못해 선택할 수 없습니다: ",
     ["error"]
@@ -19162,6 +19246,187 @@
     },
     "이 이 게이트웨이여야 합니다."
   ],
+  "db7b37c766379d1f": "스킬 경로를 복사하는 중 클립보드 API를 사용할 수 없습니다.",
+  "a3b493c39dec73bc": "스킬 경로를 클립보드에 복사하지 못했습니다.",
+  "f959489615a3971c": "경로 복사",
+  "6724c369899b39b6": [["name"], " 세부 정보"],
+  "8dd959bb9a755396": "아직 설명이 없습니다.",
+  "e992eb0e224e9618": "사용 에이전트",
+  "cffe1aa3f7557f8f": [["agent"], "이(가) 이 스킬을 불러옵니다."],
+  "0b1000c78cb19442": [["agent"], "은(는) 이 스킬을 불러오지 않습니다."],
+  "7db1615476e232e5": "업데이트",
+  "872cc8539bb172df": "제거",
+  "03ce1b6ea87c3f26": "켜짐",
+  "d1021e01f66ddb45": [["environment"], "에는 이 스킬이 없습니다."],
+  "5796924925495f27": [["environment"], "의 사본을 표시하고 있습니다."],
+  "a2a54e3289f036d4": [["environment"], "에 이 스킬이 있습니다."],
+  "db91b3e9d7eada04": [["environments"], "에 복사"],
+  "1028eafc2900913b": [
+    [
+      "count",
+      "plural",
+      {
+        "one": [["files"], " and ", ["count"], " more"],
+        "other": [["files"], " and ", ["count"], " more"]
+      }
+    ]
+  ],
+  "2ca14e8197a8834f": "스킬 사본",
+  "92fdaca29bab482f": ["사본 ", ["number"]],
+  "4b71bf43f85f2743": "파일 뷰어를 불러오는 중",
+  "a5f94c37315d8248": "사용 설정된 에이전트가 없습니다.",
+  "4b1fb2c97c7b61f8": [
+    "From",
+    " ",
+    {
+      "t": "span",
+      "i": 1,
+      "c": {
+        "i": 2,
+        "v": "v"
+      }
+    }
+  ],
+  "6786119b8b7305ec": "이 에이전트가 스킬 파일의 위치를 알려 주지 않아 파일을 표시할 수 없습니다.",
+  "93dc0de0566526ef": "이 스킬의 파일 중 일부만 표시됩니다.",
+  "3013b1257d394a17": "스크립트",
+  "5fc970ba69e418cf": "에이전트가 실행할 수 있음",
+  "5bfd1a866b4e67fa": "이 스킬의 파일",
+  "307da7725809cf51": "미리 보기",
+  "37237d2b290d9102": "소스",
+  "7f73cc6dee5e1dca": "읽기 전용",
+  "cf809cb8f34e2989": "이 파일은 텍스트가 아닙니다.",
+  "9519cb536f44f430": "이 파일은 여기에서 미리 볼 수 없습니다.",
+  "a9a32f103c22102d": [
+    "Files (",
+    {
+      "i": 1,
+      "v": "v"
+    },
+    ") · ",
+    {
+      "i": 2,
+      "v": "v"
+    }
+  ],
+  "c06d60f791014d06": "파일이 커서 앞부분만 표시합니다.",
+  "aa30e94866d3ba03": [
+    "Loading ",
+    {
+      "i": 1,
+      "v": "v"
+    },
+    "…"
+  ],
+  "39e30864c62c76b0": "에이전트 자체 설정에서 꺼져 있습니다.",
+  "2c3f406b83b88621": [["name"], " 스킬"],
+  "6169f9f60332eba3": [["source"], "의 스킬"],
+  "c36c0b68d4e02e87": [
+    [
+      "count",
+      "plural",
+      {
+        "one": [["count"], " more"],
+        "other": [["count"], " more"]
+      }
+    ]
+  ],
+  "e15f1af7c369473b": "이 프로젝트",
+  "c778bf0c53535321": "충돌",
+  "73a372f36e3fbf14": [["name"], "을(를) 업데이트할 수 없습니다. ", ["errors"]],
+  "5321da73f52719a7": [["name"], "을(를) 제거할 수 없습니다. ", ["errors"]],
+  "6527af563fe6168a": "환경",
+  "27fdc787561614bd": [
+    ["environment"],
+    "에서 ",
+    ["name"],
+    "을(를) 복사할 수 없습니다: ",
+    ["error"]
+  ],
+  "d9720009e80a18a2": [["name"], "을(를) 복사할 수 없습니다. ", ["errors"]],
+  "e59856a251390a12": "스킬을 불러오는 중…",
+  "9ebd4db8e32bb033": ["여기에는 “", ["name"], "”(이)라는 스킬이 없습니다."],
+  "d271c48f3d3a2dd2": "스킬 검색…",
+  "56b74515b80d312a": "스킬 검색",
+  "444b4fc84e22637f": ["이름이 중복된 스킬만 표시(", ["count"], ")"],
+  "a601e12286e9ef7a": "모든 스킬을 표시합니다.",
+  "1ae845612fa18f4a": "서로 다른 스킬이 같은 이름을 쓰는 경우만 표시합니다. 이런 스킬은 스위치 하나로 모두 함께 켜지거나 꺼집니다.",
+  "2e2fd2fa475a73d3": "스킬 다시 스캔 중",
+  "301d195bc9341843": "스킬 다시 스캔",
+  "e295489262c5a7be": "아직 스킬이 없습니다",
+  "72723e53644cb4ed": [
+    "에이전트는 ",
+    ["personal"],
+    ", ",
+    ["project"],
+    " 같은 폴더에서 스킬을 불러옵니다. 소스에서 스킬을 추가하거나, 해당 폴더에 스킬을 넣고 다시 스캔하세요."
+  ],
+  "cf3232ac622dc4c0": "이름이 같은 스킬이 없습니다.",
+  "d1189de64ec630ee": ["“", ["query"], "”와(과) 일치하는 스킬이 없습니다"],
+  "c37abb468bc8459c": "일치하는 스킬이 없습니다.",
+  "40526a7646224722": "스킬 폴더 다시 스캔",
+  "e924dc5737f8473a": "Turning a skill off hides it from Claude, Codex and OpenCode, and from the composer's skill menu. Other agents may still load it on their own. Changes apply to new sessions.",
+  "f56b944e987768c9": "제거",
+  "39f409937b07b09a": [
+    "Deletes the skill's folder and every agent's link to it, as ",
+    {
+      "t": "code",
+      "i": 1,
+      "c": "npx skills remove"
+    },
+    " ",
+    "does on ",
+    {
+      "i": 2,
+      "v": "v"
+    },
+    "."
+  ],
+  "e71fddd6b349fb91": [
+    {
+      "t": "code",
+      "i": 1,
+      "c": "npx skills remove"
+    },
+    "와 마찬가지로 이 프로젝트에서 스킬 폴더와 이를 가리키는 모든 에이전트의 링크를 삭제합니다."
+  ],
+  "46f0f92c66305d21": [
+    {
+      "t": "code",
+      "i": 1,
+      "c": "npx skills remove"
+    },
+    "와 마찬가지로 이 환경에서 스킬 폴더와 이를 가리키는 모든 에이전트의 링크를 삭제합니다."
+  ],
+  "c4cc283ceca6a4d8": [
+    "Deletes ",
+    {
+      "i": 1,
+      "v": "v"
+    },
+    " from every agent's skill folder on ",
+    {
+      "i": 2,
+      "v": "v"
+    },
+    ". It wasn't installed from a source, so it can't be added back from here."
+  ],
+  "d3dd7c01d1f0efc9": [
+    "Deletes ",
+    {
+      "i": 1,
+      "v": "v"
+    },
+    " from every agent's skill folder in this project. It wasn't installed from a source, so it can't be added back from here."
+  ],
+  "03d84d4dc536e885": [
+    "Deletes ",
+    {
+      "i": 1,
+      "v": "v"
+    },
+    " from every agent's skill folder on this environment. It wasn't installed from a source, so it can't be added back from here."
+  ],
   "aea955d43377a7fc": "스냅샷 확인 중…",
   "47c140553625f808": "이 플랫폼에서는 지원되지 않습니다.",
   "b86ef3ff81126e2d": "스냅샷을 설정하려면 켜세요.",
@@ -20771,6 +21036,7 @@
   "4789486105d5b4aa": "모델 API API 키 OpenAI OpenRouter Anthropic Ollama LM Studio 사용자 지정 엔드포인트 기본 URL 스레드 제목 커밋 메시지",
   "ba742ef27be1950e": "상태 확인 간격",
   "17705d2a5c2f4986": "새로 고침 가용성 버전 인증 상태 모델 백그라운드 검사 초 끔",
+  "62fa8a476fdafe6c": "skills install add update remove npx skills source github agents skill.md conflicts",
   "d0a704131bf21945": "도구 tools mcp 서버 추가 편집 삭제 로그인 로그아웃 oauth 게이트웨이 커넥터 토큰 해지",
   "152ac21fae301582": "가져오기 mcp 서버 claude codex grok cursor kiro antigravity 설정",
   "9218dce2812c9f0d": "허용 끄기 켜기 열기 조작 미리 보기 도구 세션 프로젝트 재정의",
@@ -20847,6 +21113,22 @@
         "other": ["동시에 최대 기기 ", ["count"], "대, 각 기기는 ", ["minutes"], "분 후 반환"]
       }
     ]
+  ],
+  "d10857e5d043ab64": "이 프로젝트",
+  "6162b2ddaa2e3712": "전역",
+  "6ebc842b6419b074": "플러그인",
+  "70309cdcfcd14c8f": "기본 제공",
+  "b830b604572c7e98": "이 저장소에 있음",
+  "e441ce04574dd9bf": "모든 프로젝트에서 사용",
+  "125b288a10d1dd27": "에이전트 플러그인에서 제공",
+  "4365a2a3d72388bf": "에이전트에 기본 포함",
+  "df3902a960142cef": "모든 에이전트에서 사용 가능",
+  "78ae55e6ecc1ae40": "이 스킬을 불러오는 활성 에이전트가 없습니다",
+  "09e9af6625a4c63d": [["agents"], "에서는 사용할 수 없음"],
+  "53bc613168f2822e": [
+    "“",
+    ["name"],
+    "”(이)라는 이름의 서로 다른 스킬이 여러 개 있으며, 스위치 하나로 모두 함께 켜지거나 꺼집니다. 원하지 않는 사본을 제거하거나 이름을 바꾸세요."
   ],
   "9ca6dc8dd0127c29": "업데이트 트랙이 변경되지 않았습니다.",
   "62a91a077eb715c2": [

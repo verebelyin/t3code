@@ -72,6 +72,11 @@ export const RPC_REQUIRED_SCOPES = {
   [WS_METHODS.serverGetConfig]: AuthOrchestrationReadScope,
   [WS_METHODS.serverGetNpmRelease]: AuthOrchestrationReadScope,
   [WS_METHODS.serverRefreshProviders]: AuthOrchestrationReadScope,
+  // Fork: the server finds skill folders and packs them itself;
+  // a client never names a path. A preview unpacks a source into a temp folder.
+  [WS_METHODS.skillsInspect]: AuthFilesystemReadScope,
+  [WS_METHODS.skillsPreview]: AuthFilesystemReadScope,
+  [WS_METHODS.skillsExport]: AuthFilesystemReadScope,
   [WS_METHODS.serverUpdateProvider]: AuthProvidersManageScope,
   [WS_METHODS.providerAuthStart]: AuthProvidersManageScope,
   [WS_METHODS.providerConsumeResetCredit]: AuthProvidersManageScope,

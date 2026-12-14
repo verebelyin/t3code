@@ -16179,6 +16179,92 @@
   "dc87902396b8ade4": "Letras, dígitos, '-' o '_'.",
   "251dfec07b7c3612": "Este driver no tiene configuración obligatoria. Puedes añadir la instancia ahora.",
   "08fe32f007e788f1": "Configurar manualmente",
+  "07ea434db33088b3": "Código fuente",
+  "5b734dbf0cb37afc": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Filter ", ["count"], " skill…"],
+        "other": ["Filter ", ["count"], " skills…"]
+      }
+    ]
+  ],
+  "b093ffe5d41c1019": "Filtrar skills",
+  "9dd213c5175c8eca": "Seleccionar todo",
+  "4dcd747799c0983f": "Seleccionar todas las visibles",
+  "7b4e24b52b4cdfb2": [["selected"], " de ", ["total"], " seleccionadas"],
+  "20d49aa2edfbeecd": "Sin descripción.",
+  "e7a920add6e3bc80": "Incluye scripts",
+  "97b9db6325ba067b": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Install ", ["count"], " skill"],
+        "other": ["Install ", ["count"], " skills"]
+      }
+    ]
+  ],
+  "e58561b4a49d318b": "Instalar",
+  "751f4792fb286e58": "Añadir skills",
+  "50de19ce6d3ae2c6": [
+    "Installs for every agent on ",
+    {
+      "i": 1,
+      "v": "v"
+    },
+    ", the same way",
+    " ",
+    {
+      "t": "code",
+      "i": 2,
+      "c": "npx skills add"
+    },
+    " does."
+  ],
+  "38dc18a023d29ca8": "Buscar skills",
+  "09478c78cff17e1b": [
+    "Un ",
+    {
+      "t": "code",
+      "i": 1,
+      "c": "owner/repo"
+    },
+    " de GitHub, una URL de git o una carpeta del entorno."
+  ],
+  "aace94c512cd5b19": [
+    "Skills in ",
+    {
+      "i": 1,
+      "v": "v"
+    }
+  ],
+  "113805dc5b1d176e": [
+    "No skills match “",
+    {
+      "i": 1,
+      "v": "v"
+    },
+    "”."
+  ],
+  "054cde6fd8f61594": "Incluye scripts",
+  "4608565f46ce2042": [
+    "One install takes up to ",
+    {
+      "i": 1,
+      "v": "v"
+    },
+    " skills. Install the rest afterwards."
+  ],
+  "2ef953767003b232": [
+    {
+      "t": "AlertTriangleIcon",
+      "i": 1
+    },
+    " ",
+    "marca las skills con scripts que los agentes pueden ejecutar si se lo pides. Instala solo desde orígenes de confianza."
+  ],
   "bc6f486ec0d07be1": "Token de portador (opcional)",
   "31effb8eda96d61c": "Clave de gestión",
   "3c5d56cf95f2d856": "Por defecto, el nombre de host del hub",
@@ -17996,7 +18082,6 @@
   "613383a88d730855": "Vincular varios entornos",
   "5b94e4df777b5267": ["Vincular varias máquinas desde ", ["source"]],
   "7a06c344a44a1337": "No seleccionar nada",
-  "9dd213c5175c8eca": "Seleccionar todo",
   "9a39c49efb0558f8": [
     "No se pudo comprobar qué máquinas ya están vinculadas, así que no se puede elegir ninguna: ",
     ["error"]
@@ -20204,6 +20289,185 @@
     },
     " es este gateway."
   ],
+  "db7b37c766379d1f": "La API del portapapeles no está disponible al copiar la ruta de la skill.",
+  "a3b493c39dec73bc": "No se pudo copiar la ruta de la skill al portapapeles.",
+  "f959489615a3971c": "Copiar ruta",
+  "6724c369899b39b6": ["Detalles de ", ["name"]],
+  "8dd959bb9a755396": "Aún no hay descripción.",
+  "e992eb0e224e9618": "Usada por",
+  "cffe1aa3f7557f8f": [["agent"], " carga esta skill."],
+  "0b1000c78cb19442": [["agent"], " no carga esta skill."],
+  "7db1615476e232e5": "Actualizar",
+  "872cc8539bb172df": "Quitar",
+  "03ce1b6ea87c3f26": "Activado",
+  "d1021e01f66ddb45": [["environment"], " no tiene esta skill."],
+  "5796924925495f27": ["Se muestra la copia de ", ["environment"], "."],
+  "a2a54e3289f036d4": [["environment"], " tiene esta skill."],
+  "db91b3e9d7eada04": ["Copiar a ", ["environments"]],
+  "1028eafc2900913b": [
+    [
+      "count",
+      "plural",
+      {
+        "one": [["files"], " y ", ["count"], " más"],
+        "other": [["files"], " y ", ["count"], " más"]
+      }
+    ]
+  ],
+  "2ca14e8197a8834f": "Copia de la skill",
+  "92fdaca29bab482f": ["Copia ", ["number"]],
+  "4b71bf43f85f2743": "Cargando el visor de archivos",
+  "a5f94c37315d8248": "No hay agentes activados.",
+  "4b1fb2c97c7b61f8": [
+    "From",
+    " ",
+    {
+      "t": "span",
+      "i": 1,
+      "c": {
+        "i": 2,
+        "v": "v"
+      }
+    }
+  ],
+  "6786119b8b7305ec": "Este agente no indica dónde están los archivos de la skill, así que no se pueden mostrar.",
+  "93dc0de0566526ef": "Solo se muestran algunos archivos de esta skill.",
+  "3013b1257d394a17": "script",
+  "5fc970ba69e418cf": "Los agentes pueden ejecutarlo",
+  "5bfd1a866b4e67fa": "Archivos de esta skill",
+  "307da7725809cf51": "Vista previa",
+  "37237d2b290d9102": "Código fuente",
+  "7f73cc6dee5e1dca": "Solo lectura",
+  "cf809cb8f34e2989": "Este archivo no es de texto.",
+  "9519cb536f44f430": "Este archivo no se puede previsualizar aquí.",
+  "a9a32f103c22102d": [
+    "Files (",
+    {
+      "i": 1,
+      "v": "v"
+    },
+    ") · ",
+    {
+      "i": 2,
+      "v": "v"
+    }
+  ],
+  "c06d60f791014d06": "Este archivo es grande, así que solo se muestra el principio.",
+  "aa30e94866d3ba03": [
+    "Loading ",
+    {
+      "i": 1,
+      "v": "v"
+    },
+    "…"
+  ],
+  "39e30864c62c76b0": "Desactivada en los ajustes del propio agente.",
+  "2c3f406b83b88621": ["Skill ", ["name"]],
+  "6169f9f60332eba3": ["Skills de ", ["source"]],
+  "c36c0b68d4e02e87": [
+    [
+      "count",
+      "plural",
+      {
+        "one": [["count"], " más"],
+        "other": [["count"], " más"]
+      }
+    ]
+  ],
+  "e15f1af7c369473b": "Este proyecto",
+  "c778bf0c53535321": "Conflicto",
+  "73a372f36e3fbf14": ["No se pudo actualizar ", ["name"], ". ", ["errors"]],
+  "5321da73f52719a7": ["No se pudo quitar ", ["name"], ". ", ["errors"]],
+  "6527af563fe6168a": "Entorno",
+  "27fdc787561614bd": ["No se pudo copiar ", ["name"], " desde ", ["environment"], ": ", ["error"]],
+  "d9720009e80a18a2": ["No se pudo copiar ", ["name"], ". ", ["errors"]],
+  "e59856a251390a12": "Cargando skills…",
+  "9ebd4db8e32bb033": ["Aquí no hay ninguna skill llamada «", ["name"], "»."],
+  "d271c48f3d3a2dd2": "Buscar skills…",
+  "56b74515b80d312a": "Buscar skills",
+  "444b4fc84e22637f": ["Mostrar solo las skills cuyo nombre se repite (", ["count"], ")"],
+  "a601e12286e9ef7a": "Mostrar todas las skills.",
+  "1ae845612fa18f4a": "Muestra solo las skills cuyo nombre comparten varias skills distintas. Un mismo interruptor las activa o desactiva todas.",
+  "2e2fd2fa475a73d3": "Volviendo a escanear las skills",
+  "301d195bc9341843": "Volver a escanear las skills",
+  "e295489262c5a7be": "Aún no hay skills",
+  "72723e53644cb4ed": [
+    "Los agentes cargan skills desde carpetas como ",
+    ["personal"],
+    " y ",
+    ["project"],
+    ". Añade skills desde un origen o coloca una ahí y vuelve a escanear."
+  ],
+  "cf3232ac622dc4c0": "No hay dos skills con el mismo nombre.",
+  "d1189de64ec630ee": ["Ninguna skill coincide con «", ["query"], "»"],
+  "c37abb468bc8459c": "No hay skills que coincidan.",
+  "40526a7646224722": "Volver a escanear las carpetas de skills",
+  "e924dc5737f8473a": "Turning a skill off hides it from Claude, Codex and OpenCode, and from the composer's skill menu. Other agents may still load it on their own. Changes apply to new sessions.",
+  "f56b944e987768c9": "Quitar",
+  "39f409937b07b09a": [
+    "Deletes the skill's folder and every agent's link to it, as ",
+    {
+      "t": "code",
+      "i": 1,
+      "c": "npx skills remove"
+    },
+    " ",
+    "does on ",
+    {
+      "i": 2,
+      "v": "v"
+    },
+    "."
+  ],
+  "e71fddd6b349fb91": [
+    "Elimina la carpeta de la skill y el enlace de cada agente a ella, como hace ",
+    {
+      "t": "code",
+      "i": 1,
+      "c": "npx skills remove"
+    },
+    " ",
+    "en este proyecto."
+  ],
+  "46f0f92c66305d21": [
+    "Elimina la carpeta de la skill y el enlace de cada agente a ella, como hace ",
+    {
+      "t": "code",
+      "i": 1,
+      "c": "npx skills remove"
+    },
+    " ",
+    "en este entorno."
+  ],
+  "c4cc283ceca6a4d8": [
+    "Deletes ",
+    {
+      "i": 1,
+      "v": "v"
+    },
+    " from every agent's skill folder on ",
+    {
+      "i": 2,
+      "v": "v"
+    },
+    ". It wasn't installed from a source, so it can't be added back from here."
+  ],
+  "d3dd7c01d1f0efc9": [
+    "Deletes ",
+    {
+      "i": 1,
+      "v": "v"
+    },
+    " from every agent's skill folder in this project. It wasn't installed from a source, so it can't be added back from here."
+  ],
+  "03d84d4dc536e885": [
+    "Deletes ",
+    {
+      "i": 1,
+      "v": "v"
+    },
+    " from every agent's skill folder on this environment. It wasn't installed from a source, so it can't be added back from here."
+  ],
   "aea955d43377a7fc": "Comprobando capturas…",
   "47c140553625f808": "No compatible con esta plataforma.",
   "b86ef3ff81126e2d": "Actívalo para configurar las capturas.",
@@ -21837,6 +22101,7 @@
   "4789486105d5b4aa": "modelo api clave de api openai openrouter anthropic ollama lm studio endpoint personalizado url base títulos de hilos mensajes de commit",
   "ba742ef27be1950e": "Intervalo de comprobación de estado",
   "17705d2a5c2f4986": "actualizar disponibilidad versiones estado de autenticación modelos sondeos en segundo plano segundos desactivado",
+  "62fa8a476fdafe6c": "skills install add update remove npx skills source github agents skill.md conflicts",
   "d0a704131bf21945": "herramientas tools mcp servidor añadir editar quitar iniciar sesión cerrar sesión oauth gateway conector token revocar",
   "152ac21fae301582": "importar mcp servidores claude codex grok cursor kiro antigravity configuración",
   "9218dce2812c9f0d": "permitir desactivar activar abrir controlar herramientas de vista previa sesiones proyecto anulación",
@@ -21926,6 +22191,22 @@
         ]
       }
     ]
+  ],
+  "d10857e5d043ab64": "Este proyecto",
+  "6162b2ddaa2e3712": "Globales",
+  "6ebc842b6419b074": "Plugins",
+  "70309cdcfcd14c8f": "Integrado",
+  "b830b604572c7e98": "Está en este repositorio",
+  "e441ce04574dd9bf": "En todos tus proyectos",
+  "125b288a10d1dd27": "De los plugins de los agentes",
+  "4365a2a3d72388bf": "Incluida con el agente",
+  "df3902a960142cef": "Disponible para todos tus agentes",
+  "78ae55e6ecc1ae40": "Ningún agente activado carga esta skill",
+  "09e9af6625a4c63d": ["No disponible para ", ["agents"]],
+  "53bc613168f2822e": [
+    "Varias skills se llaman «",
+    ["name"],
+    "» y su interruptor las activa o desactiva todas. Quita o cambia el nombre de la copia que no quieras."
   ],
   "9ca6dc8dd0127c29": "El canal de actualizaciones no cambió.",
   "62a91a077eb715c2": [

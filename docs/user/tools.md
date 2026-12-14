@@ -82,6 +82,12 @@ supported yet.
 
 ## Skills
 
+**Settings → Skills** lists every skill your agents load, shows which agents can't see one, and
+flags two different skills with the same name. **Add skills** installs from a GitHub `owner/repo`, a
+git URL or a folder on the environment, the same way `npx skills add` does, into `~/.agents/skills`
+(or the project's `.agents/skills` in project scope). Skills installed that way can be updated or
+removed from their page.
+
 `"disabledSkills": ["grill-me"]` hides those skills from agents on the environment. Use each skill's
 exact name. Only Claude, Codex and OpenCode apply it; other agents have no way to hide one skill, so they
 can still use it.

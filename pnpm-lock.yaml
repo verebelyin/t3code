@@ -1214,6 +1214,9 @@ importers:
       saxes:
         specifier: 6.0.0
         version: 6.0.0
+      skills:
+        specifier: 1.7.1
+        version: 1.7.1
       smol-toml:
         specifier: 1.9.1
         version: 1.9.1
@@ -13924,6 +13927,11 @@ packages:
   sisteransi@2.0.0:
     resolution: {integrity: sha512-2WCqLdt12eN6ehLI50S2/ZxoowXU3DD1KVPRyVP0WEsFahrGZZmCdq1K59qjJljMRIDTwx1D9YaRK+hDneBUMg==}
     engines: {node: '>=20'}
+
+  skills@1.7.1:
+    resolution: {integrity: sha512-LUHR/+3D3evhwejiMfBStH7ndqJkV9UlwkjH1LpQ8j1g1cJO1yrXs+R+xS0AuV6E7iX0uZt44xEMAPZC+o40nA==}
+    engines: {node: '>=22.20.0'}
+    hasBin: true
 
   slugify@1.6.9:
     resolution: {integrity: sha512-vZ7rfeehZui7wQs438JXBckYLkIIdfHOXsaVEUMyS5fHo1483l1bMdo0EDSWYclY0yZKFOipDy4KHuKs6ssvdg==}
@@ -27223,6 +27231,11 @@ snapshots:
   sisteransi@1.0.5: {}
 
   sisteransi@2.0.0: {}
+
+  skills@1.7.1:
+    dependencies:
+      tar: 7.5.22
+      yaml: 2.9.0
 
   slugify@1.6.9: {}
 

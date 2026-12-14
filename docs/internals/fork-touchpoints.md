@@ -46,6 +46,16 @@ an upstream component body into a fork file.
   as a rate limit once the anonymous quota is spent, and never asks for
   credentials.
 
+- Settings → Skills, ported from upstream PR #17691 (skill installs through the
+  bundled `skills` CLI, the skill manager and file viewer): server
+  `skills/` and `cli/skillsCli.ts`, `contracts/src/skills.ts`,
+  `provider-core/src/server/AgentSkillFolders.ts` (Command Code added), and web
+  `SkillsSettingsPanel.tsx`, `skillsSettings.logic.ts`, `Skill*.tsx`,
+  `AddSkillsDialog.tsx`, `TruncatedText.tsx`, `useEscapeToList.ts`,
+  `hooks/useAfterDelay.ts`, `routes/_chat.settings.skills.tsx`. The PR's Tools,
+  MCP and preset half was left out: upstream shipped its own. Once #17691 or an
+  equivalent lands upstream, delete these files and their hook-ins.
+
 ## Upstream files with hook-ins
 
 Expect these to conflict first; resolve by keeping upstream and re-adding the
@@ -96,6 +106,16 @@ reasoned disable comment instead of an entry in upstream's proper-noun list.
   exported for its fork test.
 - `ThreadTerminalDrawer.tsx` — the single-terminal action buttons sit in a row
   above the terminal; upstream floats them over its top-right corner.
-- `SubagentTooltipContent.tsx` (`<SubagentTokenUsageLine />`), `V2LifecycleRow.tsx`,
-  `TimelineV2EventRow.tsx` (group header), `ThreadRelationshipsControl.tsx`
-  (Lineage token slot).
+- `SubagentTooltipContent.tsx` (`<SubagentTokenUsageLine />`), `V2LifecycleRow.tsx`
+  (model and effort label on each row), `ThreadRelationshipsControl.tsx`
+  (Lineage token slot). Upstream removed the subagent group header, so the
+  fork's group model summary went with it.
+- Settings → Skills (temporary, see above): `contracts/src/rpc.ts`, `index.ts`
+  and `clientRpcPermissions.ts`; server `ws.ts`, `server.ts`, `binMain.ts`,
+  `binCli.ts`, `auth/RpcAuthorization.ts`, `observability/RpcInstrumentation.ts`,
+  the `skills` dependency in `apps/server/package.json`, and a `SkillLibrary`
+  mock in `ws.test.ts` and `wireTransferBenchmark.integration.test.ts`;
+  `client-runtime/src/state/server.ts` (skill atoms) and `providerSkills.ts`
+  plus web `useProviderWorkspaceSnapshotRefresh.ts` (two exports);
+  `settingsSearch.ts` and `SettingsSidebarNav.tsx` (the page entry); the first
+  paragraph of Skills in `docs/user/tools.md`.

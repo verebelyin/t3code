@@ -16096,6 +16096,92 @@
   "dc87902396b8ade4": "Bokstäver, siffror, '-' eller '_'.",
   "251dfec07b7c3612": "Den här drivrutinen har ingen obligatorisk konfiguration. Du kan lägga till instansen nu.",
   "08fe32f007e788f1": "Konfigurera manuellt",
+  "07ea434db33088b3": "Källkod",
+  "5b734dbf0cb37afc": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Filter ", ["count"], " skill…"],
+        "other": ["Filter ", ["count"], " skills…"]
+      }
+    ]
+  ],
+  "b093ffe5d41c1019": "Filtrera färdigheter",
+  "9dd213c5175c8eca": "Markera allt",
+  "4dcd747799c0983f": "Markera alla som visas",
+  "7b4e24b52b4cdfb2": [["selected"], " av ", ["total"], " markerade"],
+  "20d49aa2edfbeecd": "Ingen beskrivning.",
+  "e7a920add6e3bc80": "Innehåller skript",
+  "97b9db6325ba067b": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Install ", ["count"], " skill"],
+        "other": ["Install ", ["count"], " skills"]
+      }
+    ]
+  ],
+  "e58561b4a49d318b": "Installera",
+  "751f4792fb286e58": "Lägg till färdigheter",
+  "50de19ce6d3ae2c6": [
+    "Installs for every agent on ",
+    {
+      "i": 1,
+      "v": "v"
+    },
+    ", the same way",
+    " ",
+    {
+      "t": "code",
+      "i": 2,
+      "c": "npx skills add"
+    },
+    " does."
+  ],
+  "38dc18a023d29ca8": "Hitta färdigheter",
+  "09478c78cff17e1b": [
+    "Ett GitHub-repo som ",
+    {
+      "t": "code",
+      "i": 1,
+      "c": "owner/repo"
+    },
+    ", en git-URL eller en mapp i miljön."
+  ],
+  "aace94c512cd5b19": [
+    "Skills in ",
+    {
+      "i": 1,
+      "v": "v"
+    }
+  ],
+  "113805dc5b1d176e": [
+    "No skills match “",
+    {
+      "i": 1,
+      "v": "v"
+    },
+    "”."
+  ],
+  "054cde6fd8f61594": "Innehåller skript",
+  "4608565f46ce2042": [
+    "One install takes up to ",
+    {
+      "i": 1,
+      "v": "v"
+    },
+    " skills. Install the rest afterwards."
+  ],
+  "2ef953767003b232": [
+    {
+      "t": "AlertTriangleIcon",
+      "i": 1
+    },
+    " ",
+    "markerar färdigheter med skript som agenter kan uppmanas att köra. Installera bara källor du litar på."
+  ],
   "bc6f486ec0d07be1": "Bearer-token (valfritt)",
   "31effb8eda96d61c": "Hanteringsnyckel",
   "3c5d56cf95f2d856": "Standard är hubbens värdnamn",
@@ -17904,7 +17990,6 @@
   "613383a88d730855": "Länka flera miljöer",
   "5b94e4df777b5267": ["Länka flera maskiner från ", ["source"]],
   "7a06c344a44a1337": "Avmarkera allt",
-  "9dd213c5175c8eca": "Markera allt",
   "9a39c49efb0558f8": [
     "Det gick inte att kontrollera vilka datorer som redan är länkade, så ingen kan väljas: ",
     ["error"]
@@ -20087,6 +20172,185 @@
     },
     " är den här gatewayen."
   ],
+  "db7b37c766379d1f": "Urklipps-API:t är inte tillgängligt vid kopiering av färdighetens sökväg.",
+  "a3b493c39dec73bc": "Kunde inte kopiera färdighetens sökväg till urklipp.",
+  "f959489615a3971c": "Kopiera sökväg",
+  "6724c369899b39b6": ["Detaljer om ", ["name"]],
+  "8dd959bb9a755396": "Ingen beskrivning än.",
+  "e992eb0e224e9618": "Används av",
+  "cffe1aa3f7557f8f": [["agent"], " läser in den här färdigheten."],
+  "0b1000c78cb19442": [["agent"], " läser inte in den här färdigheten."],
+  "7db1615476e232e5": "Uppdatera",
+  "872cc8539bb172df": "Ta bort",
+  "03ce1b6ea87c3f26": "På",
+  "d1021e01f66ddb45": [["environment"], " har inte den här färdigheten."],
+  "5796924925495f27": ["Visar kopian från ", ["environment"], "."],
+  "a2a54e3289f036d4": [["environment"], " har den här färdigheten."],
+  "db91b3e9d7eada04": ["Kopiera till ", ["environments"]],
+  "1028eafc2900913b": [
+    [
+      "count",
+      "plural",
+      {
+        "one": [["files"], " och ", ["count"], " till"],
+        "other": [["files"], " och ", ["count"], " till"]
+      }
+    ]
+  ],
+  "2ca14e8197a8834f": "Kopia av färdigheten",
+  "92fdaca29bab482f": ["Kopia ", ["number"]],
+  "4b71bf43f85f2743": "Läser in filvisaren",
+  "a5f94c37315d8248": "Inga agenter är aktiverade.",
+  "4b1fb2c97c7b61f8": [
+    "From",
+    " ",
+    {
+      "t": "span",
+      "i": 1,
+      "c": {
+        "i": 2,
+        "v": "v"
+      }
+    }
+  ],
+  "6786119b8b7305ec": "Den här agenten anger inte var färdighetens filer finns, så de kan inte visas.",
+  "93dc0de0566526ef": "Bara några av färdighetens filer visas.",
+  "3013b1257d394a17": "skript",
+  "5fc970ba69e418cf": "Agenter kan köra den här filen",
+  "5bfd1a866b4e67fa": "Filer i den här färdigheten",
+  "307da7725809cf51": "Förhandsvisning",
+  "37237d2b290d9102": "Källkod",
+  "7f73cc6dee5e1dca": "Skrivskyddad",
+  "cf809cb8f34e2989": "Filen är inte en textfil.",
+  "9519cb536f44f430": "Filen kan inte förhandsvisas här.",
+  "a9a32f103c22102d": [
+    "Files (",
+    {
+      "i": 1,
+      "v": "v"
+    },
+    ") · ",
+    {
+      "i": 2,
+      "v": "v"
+    }
+  ],
+  "c06d60f791014d06": "Filen är stor, så bara början visas.",
+  "aa30e94866d3ba03": [
+    "Loading ",
+    {
+      "i": 1,
+      "v": "v"
+    },
+    "…"
+  ],
+  "39e30864c62c76b0": "Avstängd i agentens egna inställningar.",
+  "2c3f406b83b88621": ["Färdigheten ", ["name"]],
+  "6169f9f60332eba3": ["Färdigheter från ", ["source"]],
+  "c36c0b68d4e02e87": [
+    [
+      "count",
+      "plural",
+      {
+        "one": [["count"], " till"],
+        "other": [["count"], " till"]
+      }
+    ]
+  ],
+  "e15f1af7c369473b": "Det här projektet",
+  "c778bf0c53535321": "Konflikt",
+  "73a372f36e3fbf14": ["Kunde inte uppdatera ", ["name"], ". ", ["errors"]],
+  "5321da73f52719a7": ["Kunde inte ta bort ", ["name"], ". ", ["errors"]],
+  "6527af563fe6168a": "Miljö",
+  "27fdc787561614bd": ["Kunde inte kopiera ", ["name"], " från ", ["environment"], ": ", ["error"]],
+  "d9720009e80a18a2": ["Kunde inte kopiera ", ["name"], ". ", ["errors"]],
+  "e59856a251390a12": "Läser in färdigheter…",
+  "9ebd4db8e32bb033": ["Ingen färdighet med namnet ”", ["name"], "” här."],
+  "d271c48f3d3a2dd2": "Sök färdigheter…",
+  "56b74515b80d312a": "Sök färdigheter",
+  "444b4fc84e22637f": ["Visa bara färdigheter vars namn används mer än en gång (", ["count"], ")"],
+  "a601e12286e9ef7a": "Visa alla färdigheter.",
+  "1ae845612fa18f4a": "Visa bara färdigheter vars namn används av olika färdigheter. Ett och samma reglage slår på eller av alla.",
+  "2e2fd2fa475a73d3": "Söker efter färdigheter igen",
+  "301d195bc9341843": "Sök efter färdigheter igen",
+  "e295489262c5a7be": "Inga färdigheter än",
+  "72723e53644cb4ed": [
+    "Agenter läser in färdigheter från mappar som ",
+    ["personal"],
+    " och ",
+    ["project"],
+    ". Lägg till färdigheter från en källa, eller lägg en där och sök igen."
+  ],
+  "cf3232ac622dc4c0": "Inga två färdigheter har samma namn.",
+  "d1189de64ec630ee": ["Inga färdigheter matchar ”", ["query"], "”"],
+  "c37abb468bc8459c": "Inga matchande färdigheter.",
+  "40526a7646224722": "Sök igenom färdighetsmapparna igen",
+  "e924dc5737f8473a": "Turning a skill off hides it from Claude, Codex and OpenCode, and from the composer's skill menu. Other agents may still load it on their own. Changes apply to new sessions.",
+  "f56b944e987768c9": "Ta bort",
+  "39f409937b07b09a": [
+    "Deletes the skill's folder and every agent's link to it, as ",
+    {
+      "t": "code",
+      "i": 1,
+      "c": "npx skills remove"
+    },
+    " ",
+    "does on ",
+    {
+      "i": 2,
+      "v": "v"
+    },
+    "."
+  ],
+  "e71fddd6b349fb91": [
+    "Tar bort färdighetens mapp och varje agents länk till den, precis som ",
+    {
+      "t": "code",
+      "i": 1,
+      "c": "npx skills remove"
+    },
+    " ",
+    "gör i det här projektet."
+  ],
+  "46f0f92c66305d21": [
+    "Tar bort färdighetens mapp och varje agents länk till den, precis som ",
+    {
+      "t": "code",
+      "i": 1,
+      "c": "npx skills remove"
+    },
+    " ",
+    "gör i den här miljön."
+  ],
+  "c4cc283ceca6a4d8": [
+    "Deletes ",
+    {
+      "i": 1,
+      "v": "v"
+    },
+    " from every agent's skill folder on ",
+    {
+      "i": 2,
+      "v": "v"
+    },
+    ". It wasn't installed from a source, so it can't be added back from here."
+  ],
+  "d3dd7c01d1f0efc9": [
+    "Deletes ",
+    {
+      "i": 1,
+      "v": "v"
+    },
+    " from every agent's skill folder in this project. It wasn't installed from a source, so it can't be added back from here."
+  ],
+  "03d84d4dc536e885": [
+    "Deletes ",
+    {
+      "i": 1,
+      "v": "v"
+    },
+    " from every agent's skill folder on this environment. It wasn't installed from a source, so it can't be added back from here."
+  ],
   "aea955d43377a7fc": "Kontrollerar ögonblicksbilder…",
   "47c140553625f808": "Stöds inte på den här plattformen.",
   "b86ef3ff81126e2d": "Slå på detta för att konfigurera ögonblicksbilder.",
@@ -21734,6 +21998,7 @@
   "4789486105d5b4aa": "modell api api-nyckel openai openrouter anthropic ollama lm studio anpassad slutpunkt bas-url trådtitlar commit-meddelanden",
   "ba742ef27be1950e": "Intervall för hälsokontroll",
   "17705d2a5c2f4986": "uppdatera tillgänglighet versioner autentiseringsstatus modeller bakgrundskontroller sekunder av",
+  "62fa8a476fdafe6c": "skills install add update remove npx skills source github agents skill.md conflicts",
   "d0a704131bf21945": "verktyg tools mcp server lägg till redigera ta bort logga in logga ut oauth gateway koppling token återkalla",
   "152ac21fae301582": "importera mcp servrar claude codex grok cursor kiro antigravity konfiguration",
   "9218dce2812c9f0d": "tillåt inaktivera aktivera öppna styr förhandsvisning verktyg sessioner projekt åsidosätt",
@@ -21823,6 +22088,22 @@
         ]
       }
     ]
+  ],
+  "d10857e5d043ab64": "Det här projektet",
+  "6162b2ddaa2e3712": "Globala",
+  "6ebc842b6419b074": "Plugins",
+  "70309cdcfcd14c8f": "Inbyggd",
+  "b830b604572c7e98": "Finns i det här repot",
+  "e441ce04574dd9bf": "I alla dina projekt",
+  "125b288a10d1dd27": "Från agenternas plugins",
+  "4365a2a3d72388bf": "Följer med agenten",
+  "df3902a960142cef": "Tillgänglig för alla dina agenter",
+  "78ae55e6ecc1ae40": "Ingen aktiverad agent läser in den här färdigheten",
+  "09e9af6625a4c63d": ["Inte tillgänglig för ", ["agents"]],
+  "53bc613168f2822e": [
+    "Olika färdigheter heter ”",
+    ["name"],
+    "”, och samma reglage slår på eller av alla. Ta bort eller byt namn på kopian du inte vill ha."
   ],
   "9ca6dc8dd0127c29": "Uppdateringsspåret ändrades inte.",
   "62a91a077eb715c2": [
