@@ -13,7 +13,7 @@ import { resolveProviderSkillSourceKind } from "@t3tools/client-runtime/provider
 import { isSkillDisabled } from "@t3tools/shared/agentTools";
 import { msg, type Msg } from "gt-react";
 
-import { getActiveLocale, m, type MessageResolver } from "../../i18n/messages";
+import type { MessageResolver } from "../../i18n/messages";
 
 /** Fork: `skill` is the skill whose page is open. */
 export function validateSkillsSearch(raw: Record<string, unknown>): { skill?: string } {
@@ -360,8 +360,8 @@ export function skillAvailability(
 
 export function availabilityNote(
   value: SkillAvailability,
-  resolve: MessageResolver = m,
-  locale: string = getActiveLocale(),
+  resolve: MessageResolver,
+  locale: string,
 ): string {
   if (value.everyone) return resolve(msg`Available to all your agents`);
   if (value.agents.length === 0) return resolve(msg`No enabled agent loads this skill`);
@@ -379,7 +379,7 @@ export function availabilityNote(
 export function skillConflict(
   row: SkillRow,
   details: SkillRowDetails,
-  resolve: MessageResolver = m,
+  resolve: MessageResolver,
 ): string | null {
   return details.conflict
     ? resolve(

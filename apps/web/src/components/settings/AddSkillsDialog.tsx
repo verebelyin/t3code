@@ -4,7 +4,7 @@ import {
   type SkillInstallTarget,
   type SkillPreviewItem,
 } from "@t3tools/contracts";
-import { part, plural, T, useGT, Var } from "gt-react";
+import { part, plural, T, useGT, useMessages, Var } from "gt-react";
 import { AlertTriangleIcon, SearchIcon } from "lucide-react";
 import { useId, useState } from "react";
 
@@ -54,6 +54,7 @@ export function AddSkillsDialog({
   readonly onInstalled: () => void;
 }) {
   const gt = useGT();
+  const messages = useMessages();
   const id = useId();
   const preview = useAtomCommand(serverEnvironment.previewSkills, { reportFailure: false });
   const install = useAtomCommand(serverEnvironment.installSkills, { reportFailure: false });
@@ -76,7 +77,7 @@ export function AddSkillsDialog({
     setBusy(null);
     if (result._tag === "Failure") {
       setFound(null);
-      setError(formatEnvironmentQueryError(result.cause));
+      setError(formatEnvironmentQueryError(result.cause, messages));
       return;
     }
     setFound({ source: trimmed, skills: result.value.skills });
@@ -97,7 +98,7 @@ export function AddSkillsDialog({
     });
     setBusy(null);
     if (result._tag === "Failure") {
-      setError(formatEnvironmentQueryError(result.cause));
+      setError(formatEnvironmentQueryError(result.cause, messages));
       return;
     }
     const failed = result.value.outcomes.filter((outcome) => outcome.status !== "installed");

@@ -4,6 +4,7 @@ import {
   ProviderInstanceId,
   type ServerProvider,
 } from "@t3tools/contracts";
+import { mSource } from "gt-react";
 import { describe, expect, it } from "vite-plus/test";
 
 import {
@@ -294,13 +295,17 @@ describe("skill availability and attention", () => {
   });
 
   it("flags only a name used by different skills, not one some agents don't load", () => {
-    expect(skillConflict(row("personal", ["codex"]), noDetails)).toBeNull();
+    expect(skillConflict(row("personal", ["codex"]), noDetails, mSource)).toBeNull();
     expect(
-      skillConflict(row("personal", ["codex"]), {
-        ...noDetails,
-        copies: [noDetails.folder, noDetails.folder].filter((copy) => copy !== null),
-        conflict: true,
-      }),
+      skillConflict(
+        row("personal", ["codex"]),
+        {
+          ...noDetails,
+          copies: [noDetails.folder, noDetails.folder].filter((copy) => copy !== null),
+          conflict: true,
+        },
+        mSource,
+      ),
     ).toMatch(/^Different skills are named “review”/);
   });
 

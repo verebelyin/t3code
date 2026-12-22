@@ -2,7 +2,6 @@ import {
   COMMAND_CODE_DRIVER_KIND,
   ProviderDriverKind,
   type CommandCodeSettings,
-  type OrchestrationV2ProviderCapabilities,
   type ProviderInstanceId,
 } from "@t3tools/contracts";
 import type { SelfInvocation } from "@t3tools/shared/nodeRuntime";
@@ -15,12 +14,14 @@ import type * as EffectAcpSchema from "effect-acp/compat";
 import * as EffectAcpErrors from "effect-acp/errors";
 
 import { makeProviderFailure } from "@t3tools/provider-core/server/failure";
-import {
-  AcpProviderCapabilitiesV2,
-  makeAcpAdapterV2,
-  type AcpAdapterV2Flavor,
-} from "@t3tools/provider-acp/server/adapter";
+import { makeAcpAdapter, type AcpAdapterFlavor } from "@t3tools/provider-acp/server/adapter";
 import type * as AcpSessionRuntime from "@t3tools/provider-acp/server/AcpSessionRuntime";
+import {
+  mergeToolCallState,
+  parseSessionUpdateEvent,
+  type AcpToolCallState,
+} from "@t3tools/provider-acp/server/runtimeModel";
+import { CommandCodeProviderCapabilities } from "./CommandCodeCapabilities.ts";
 import { commandCodePermissionMode, makeCommandCodeAcpRuntime } from "./CommandCodeAcpSupport.ts";
 import { COMMAND_CODE_PLAN_MODE_HINT, makeCommandCodeLoopGuard } from "./CommandCodeLoopGuard.ts";
 import {
@@ -32,22 +33,13 @@ import {
 
 const COMMAND_CODE_PROVIDER = ProviderDriverKind.make(COMMAND_CODE_DRIVER_KIND);
 
-const CommandCodeProviderCapabilitiesV2 = {
-  ...AcpProviderCapabilitiesV2,
-  sessions: {
-    ...AcpProviderCapabilitiesV2.sessions,
-    supportsModelSwitchInSession: true,
-  },
-  tools: {
-    ...AcpProviderCapabilitiesV2.tools,
-    supportsMcpTools: true,
-  },
-} satisfies OrchestrationV2ProviderCapabilities;
-
 const isAcpRequestError = Schema.is(EffectAcpErrors.AcpRequestError);
 
 type Runtime = AcpSessionRuntime.AcpSessionRuntime["Service"];
-type GuardedRuntime = Pick<Runtime, "cancel" | "getEvents" | "getModeState" | "prompt">;
+type GuardedRuntime = Pick<
+  Runtime,
+  "cancel" | "getEvents" | "getModeState" | "handleSessionUpdate" | "prompt"
+>;
 
 /**
  * Adds Command Code's per-session turn behavior to a runtime: slash-command
@@ -65,19 +57,32 @@ export const withCommandCodeTurnGuards = Effect.fnUntraced(function* <R extends 
   const scope = yield* Effect.scope;
   const loopGuard = makeCommandCodeLoopGuard();
   let loopAbort: string | undefined;
-  const observe = Effect.fn("observe")((event: AcpSessionRuntime.AcpSessionRuntimeEvent) => {
-    if (event._tag === "AvailableCommandsUpdated") {
-      return input.onAvailableCommands?.(event.availableCommands) ?? Effect.void;
-    }
-    if (event._tag !== "ToolCallUpdated" || loopAbort !== undefined) return Effect.void;
-    const reason = loopGuard.observe(normalizeCommandCodeToolCall(event.toolCall));
-    if (reason === undefined) return Effect.void;
-    loopAbort = reason;
-    // Cancelling waits for the prompt, which is still delivering this event.
-    return Effect.ignore(runtime.cancel).pipe(Effect.forkIn(scope), Effect.asVoid);
-  });
+  const toolCalls = new Map<string, AcpToolCallState>();
+  const observeCommands = (event: AcpSessionRuntime.AcpSessionRuntimeEvent) =>
+    event._tag === "AvailableCommandsUpdated"
+      ? (input.onAvailableCommands?.(event.availableCommands) ?? Effect.void)
+      : Effect.void;
+  yield* runtime.handleSessionUpdate(
+    Effect.fn("observeToolCalls")(function* (notification) {
+      for (const event of parseSessionUpdateEvent(notification).events) {
+        if (event._tag !== "ToolCallUpdated" || loopAbort !== undefined) continue;
+        // An update carries only what changed; the guard compares whole calls.
+        const toolCall = mergeToolCallState(
+          toolCalls.get(event.toolCall.toolCallId),
+          event.toolCall,
+        );
+        toolCalls.set(toolCall.toolCallId, toolCall);
+        const reason = loopGuard.observe(normalizeCommandCodeToolCall(toolCall));
+        if (reason === undefined) continue;
+        loopAbort = reason;
+        // Cancelling waits for the prompt, which is still delivering this update.
+        yield* Effect.ignore(runtime.cancel).pipe(Effect.forkIn(scope));
+      }
+    }),
+  );
   const prompt: Runtime["prompt"] = Effect.fn("prompt")(function* (payload, options) {
     loopGuard.reset();
+    toolCalls.clear();
     loopAbort = undefined;
     const [first] = payload.prompt;
     const slashCommand = first?.type === "text" && first.text.trimStart().startsWith("/");
@@ -96,20 +101,20 @@ export const withCommandCodeTurnGuards = Effect.fnUntraced(function* <R extends 
   });
   return {
     ...runtime,
-    getEvents: () => runtime.getEvents().pipe(Stream.tap(observe)),
+    getEvents: () => runtime.getEvents().pipe(Stream.tap(observeCommands)),
     prompt,
   };
 });
 
-export interface CommandCodeAdapterV2Options {
+export interface CommandCodeAdapterOptions {
   readonly instanceId: ProviderInstanceId;
   readonly settings: CommandCodeSettings;
   readonly environment: NodeJS.ProcessEnv;
   readonly childProcessSpawner: ChildProcessSpawner.ChildProcessSpawner["Service"];
   readonly secureRandom: SecureRandom.SecureRandom["Service"];
   readonly selfInvocation: SelfInvocation;
-  readonly nativeLogging?: Parameters<typeof makeAcpAdapterV2>[0]["nativeLogging"];
-  readonly continuationRequests?: Parameters<typeof makeAcpAdapterV2>[0]["continuationRequests"];
+  readonly nativeLogging?: Parameters<typeof makeAcpAdapter>[0]["nativeLogging"];
+  readonly continuationRequests?: Parameters<typeof makeAcpAdapter>[0]["continuationRequests"];
   readonly onAvailableCommands?: (
     commands: ReadonlyArray<EffectAcpSchema.AvailableCommand>,
     cwd: string,
@@ -120,15 +125,13 @@ export interface CommandCodeAdapterV2Options {
   ) => Effect.Effect<void>;
 }
 
-function makeCommandCodeAcpAdapterFlavor(options: CommandCodeAdapterV2Options): AcpAdapterV2Flavor {
+function makeCommandCodeAcpAdapterFlavor(options: CommandCodeAdapterOptions): AcpAdapterFlavor {
   return {
     driver: COMMAND_CODE_PROVIDER,
     runtimeHarness: "CommandCode",
-    capabilities: CommandCodeProviderCapabilitiesV2,
+    capabilities: CommandCodeProviderCapabilities,
     // The CLI accepts image blocks; the old adapter always sent them.
     supportsImagePrompts: true,
-    // Since 1.93.6 (the minimum); the session total moved to `_meta.sessionUsage`.
-    reportsPerTurnPromptUsage: true,
     makeRuntime: ({ runtimePolicy: _runtimePolicy, processEnvironment, ...input }) =>
       makeCommandCodeAcpRuntime({
         ...input,
@@ -166,8 +169,8 @@ function makeCommandCodeAcpAdapterFlavor(options: CommandCodeAdapterV2Options): 
   };
 }
 
-export function makeCommandCodeAdapterV2(options: CommandCodeAdapterV2Options) {
-  return makeAcpAdapterV2({
+export function makeCommandCodeAdapter(options: CommandCodeAdapterOptions) {
+  return makeAcpAdapter({
     instanceId: options.instanceId,
     flavor: makeCommandCodeAcpAdapterFlavor(options),
     selfInvocation: options.selfInvocation,

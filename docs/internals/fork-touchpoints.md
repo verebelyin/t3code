@@ -41,11 +41,6 @@ an upstream component body into a fork file.
   `SubagentModelTraitsLabel.tsx`. An unset effort reads as the model's default,
   as upstream's model-switch markers do.
 
-- Bitbucket without a credential: `packages/source-control-bitbucket/src/server/bitbucketAnonymous.ts`.
-  Upstream reports an anonymous read of a private repository as not found, then
-  as a rate limit once the anonymous quota is spent, and never asks for
-  credentials.
-
 - Settings → Skills, ported from upstream PR #17691 (skill installs through the
   bundled `skills` CLI, the skill manager and file viewer): server
   `skills/` and `cli/skillsCli.ts`, `contracts/src/skills.ts`,
@@ -63,7 +58,7 @@ hook-in. Fork copy in linted client code (`no-untranslated-copy`) carries a
 reasoned disable comment instead of an entry in upstream's proper-noun list.
 
 - Command Code: `builtInDrivers.ts` (driver and `BUILT_IN_USAGE_DRIVERS`),
-  `ProviderRegistry.ts`, `contracts/src/model.ts`, `contracts/src/index.ts`,
+  `policy/fixtures/current.json`, `ProviderRegistry.ts`, `contracts/src/model.ts`, `contracts/src/index.ts`,
   `"commandcode"` in `UsageProviderKind` (`contracts/src/usage.ts`),
   `client-runtime/src/providerClients.ts`, `KNOWN_DRIVERS` in
   `policy/managedProviders.ts`, `settingsSearch.ts`, the exhaustive
@@ -73,12 +68,11 @@ reasoned disable comment instead of an entry in upstream's proper-noun list.
   `ComposerFooterPrimaryActions`, which renders `<RateLimitMeter />`
   (`ComposerFooterControls.tsx`). `ChatView.tsx` passes `activeContextWindow`
   down the same path to `<ComposerContextMeter />`.
-- Telemetry is opt-in: `enabledByDefault` in `AnalyticsService.ts` and the
-  `T3CODE_TELEMETRY_ENABLED` fallback in `isRelayTracingEnabled`
-  (`shared/src/otelEnvironment.ts`) are `false` where upstream uses
-  `!isCiEnvironment(...)`. `// Fork:` tests in `otelEnvironment.test.ts` and
-  desktop `ipc/methods/window.test.ts`, server
-  `cloud/relayTracing.test.ts`; `docs/user/telemetry.md` and `faq.md`.
+- Telemetry is opt-in: `DEFAULT_TELEMETRY_TIER` in `contracts/src/settings.ts`
+  is `"off"` where upstream has `"minimal"`. `// Fork:` lines in
+  `otelEnvironment.test.ts`, `serverSettings.test.ts`, `AnalyticsService.test.ts`,
+  `relayTracing.test.ts` and desktop `ipc/methods/window.test.ts`;
+  `docs/user/telemetry.md` and `faq.md`.
 - Defaults in `contracts/src/settings.ts`: `chatWidth` is `"wide"`,
   `sidebarWorkingShelfEnabled` is `false`, `inAppNotificationsEnabled` is
   `true`, `compactIdleThreads` is `true` (idle compaction "beforeCacheExpires"),
@@ -100,12 +94,9 @@ reasoned disable comment instead of an entry in upstream's proper-noun list.
   in `finalizeAppOwnedSubagentTask`, which reads the child run's attempts and
   provider turns itself (upstream's `DelegatedChildControls` omits them); `ClaudeAdapterV2.ts` — `usage` on
   `updateClaudeSubagentNode`.
-- `BitbucketApi.ts` — `anonymous` on the two response errors, set in
-  `responseError`, and no host pause for an anonymous 429 in `throttled`;
-  `BitbucketPullRequestProvider.ts` — the first line of `bitbucketProviderFailure`,
-  exported for its fork test.
 - `ThreadTerminalDrawer.tsx` — the single-terminal action buttons sit in a row
-  above the terminal; upstream floats them over its top-right corner.
+  above the terminal (`TerminalToolbarRow`); upstream floats them over its
+  top-right corner (`FloatingTerminalToolbar`).
 - `SubagentTooltipContent.tsx` (`<SubagentTokenUsageLine />`), `V2LifecycleRow.tsx`
   (model and effort label on each row), `ThreadRelationshipsControl.tsx`
   (Lineage token slot). Upstream removed the subagent group header, so the
@@ -113,8 +104,7 @@ reasoned disable comment instead of an entry in upstream's proper-noun list.
 - Settings → Skills (temporary, see above): `contracts/src/rpc.ts`, `index.ts`
   and `clientRpcPermissions.ts`; server `ws.ts`, `server.ts`, `binMain.ts`,
   `binCli.ts`, `auth/RpcAuthorization.ts`, `observability/RpcInstrumentation.ts`,
-  the `skills` dependency in `apps/server/package.json`, and a `SkillLibrary`
-  mock in `ws.test.ts` and `wireTransferBenchmark.integration.test.ts`;
+  and the `skills` dependency in `apps/server/package.json`;
   `client-runtime/src/state/server.ts` (skill atoms) and `providerSkills.ts`
   plus web `useProviderWorkspaceSnapshotRefresh.ts` (two exports);
   `settingsSearch.ts` and `SettingsSidebarNav.tsx` (the page entry); the first

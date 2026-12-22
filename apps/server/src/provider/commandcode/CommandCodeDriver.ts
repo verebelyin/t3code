@@ -25,6 +25,8 @@ import * as ProviderHost from "@t3tools/provider-core/server/ProviderHost";
 import { IdAllocatorV2 } from "@t3tools/provider-core/server/IdAllocator";
 import { ProviderContinuationRequests } from "@t3tools/provider-core/server/ProviderContinuationRequests";
 import { makeAcpNativeLoggerFactory } from "@t3tools/provider-acp/server/nativeLogging";
+import { makeLazyProviderAdapter } from "@t3tools/provider-core/server/lazyAdapter";
+import { acpSelectionTransition } from "@t3tools/provider-core/server/selectionTransition";
 import { withInstanceIdentity } from "@t3tools/provider-core/server/instanceIdentity";
 import { ProviderDriverError } from "../Errors.ts";
 import { ProviderEventLoggers } from "@t3tools/provider-core/server/ProviderEventLoggers";
@@ -52,7 +54,7 @@ import {
   makeCommandCodeAcpRuntime,
   type CommandCodeAcpRuntimeInput,
 } from "./CommandCodeAcpSupport.ts";
-import { makeCommandCodeAdapterV2 } from "./CommandCodeAdapter.ts";
+import { CommandCodeProviderCapabilities } from "./CommandCodeCapabilities.ts";
 import { commandCodeUsageReader } from "./CommandCodeUsage.ts";
 
 const DRIVER = ProviderDriverKind.make(COMMAND_CODE_DRIVER_KIND);
@@ -377,28 +379,36 @@ export const CommandCodeDriver: ProviderDriver<
             }),
           ),
     );
-    const orchestrationAdapter = yield* makeCommandCodeAdapterV2({
+    const orchestrationAdapter = yield* makeLazyProviderAdapter({
       instanceId: input.instanceId,
-      settings,
-      environment,
-      childProcessSpawner: spawner,
-      secureRandom,
-      selfInvocation,
-      continuationRequests,
-      nativeLogging: (threadId) =>
-        makeNativeLogger({ nativeEventLogger: loggers.native, provider: DRIVER, threadId }),
-      onConfigOptionsUpdated: (options, modelState) =>
-        SubscriptionRef.update(snapshots, (current) => ({
-          ...current,
-          models: commandCodeModels(options, modelState ? { models: modelState } : undefined),
-        })),
-      onAvailableCommands: (commands, cwd) =>
-        SubscriptionRef.update(snapshots, (current) =>
-          upsertProviderWorkspaceSnapshot(current, cwd, {
-            ...current,
-            slashCommands: slashCommands(commands),
-          }),
-        ),
+      driver: DRIVER,
+      getCapabilities: () => Effect.succeed(CommandCodeProviderCapabilities),
+      planSelectionTransition: (transition) => Effect.succeed(acpSelectionTransition(transition)),
+      loadModule: () => import("./CommandCodeAdapter.ts"),
+      create: ({ makeCommandCodeAdapter }) =>
+        makeCommandCodeAdapter({
+          instanceId: input.instanceId,
+          settings,
+          environment,
+          childProcessSpawner: spawner,
+          secureRandom,
+          selfInvocation,
+          continuationRequests,
+          nativeLogging: (threadId) =>
+            makeNativeLogger({ nativeEventLogger: loggers.native, provider: DRIVER, threadId }),
+          onConfigOptionsUpdated: (options, modelState) =>
+            SubscriptionRef.update(snapshots, (current) => ({
+              ...current,
+              models: commandCodeModels(options, modelState ? { models: modelState } : undefined),
+            })),
+          onAvailableCommands: (commands, cwd) =>
+            SubscriptionRef.update(snapshots, (current) =>
+              upsertProviderWorkspaceSnapshot(current, cwd, {
+                ...current,
+                slashCommands: slashCommands(commands),
+              }),
+            ),
+        }),
     });
     return {
       instanceId: input.instanceId,

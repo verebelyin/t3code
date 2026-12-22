@@ -12,40 +12,53 @@ import {
 } from "./CommandCodeLoopGuard.ts";
 
 type Runtime = AcpSessionRuntime.AcpSessionRuntime["Service"];
-type Event = AcpSessionRuntime.AcpSessionRuntimeEvent;
+type SessionUpdateHandler = Parameters<Runtime["handleSessionUpdate"]>[0];
 
 const text = (value: string) => ({ type: "text", text: value }) as const;
 
-const repeatedToolCall = (index: number): Event => ({
-  _tag: "ToolCallUpdated",
-  toolCall: {
-    toolCallId: `tool-${index}`,
-    kind: "execute",
-    title: "shell_command",
-    status: "completed",
-    data: { rawInput: { command: "true" } },
+/** Command Code names the call first, then completes it in an update that omits the name. */
+const repeatedToolCall = (index: number): ReadonlyArray<EffectAcpSchema.SessionNotification> => [
+  {
+    sessionId: "session",
+    update: {
+      sessionUpdate: "tool_call",
+      toolCallId: `tool-${index}`,
+      kind: "execute",
+      title: "shell_command",
+      status: "pending",
+      rawInput: { command: "true" },
+    },
   },
-  rawPayload: {},
-});
+  {
+    sessionId: "session",
+    update: { sessionUpdate: "tool_call_update", toolCallId: `tool-${index}`, status: "completed" },
+  },
+];
 
-/** A runtime whose prompt delivers `events` through the guarded event stream. */
+/** A runtime whose prompt delivers `updates` to the registered handlers. */
 function makeFakeRuntime(modeId: string) {
   const sent: Array<ReadonlyArray<EffectAcpSchema.ContentBlock>> = [];
   const state = {
     cancels: 0,
-    events: [] as ReadonlyArray<Event>,
-    deliver: (): Effect.Effect<void> => Effect.void,
+    updates: [] as ReadonlyArray<EffectAcpSchema.SessionNotification>,
   };
+  const handlers: Array<SessionUpdateHandler> = [];
   const prompt: Runtime["prompt"] = (payload) =>
     Effect.suspend(() => {
       sent.push(payload.prompt);
-      return state.deliver();
+      return Effect.forEach(state.updates, (update) =>
+        Effect.forEach(handlers, (handler) => handler(update)),
+      );
     }).pipe(Effect.as({ stopReason: "end_turn" as const }));
   const runtime = {
     cancel: Effect.sync(() => {
       state.cancels++;
     }),
-    getEvents: () => Stream.suspend(() => Stream.fromIterable(state.events)),
+    getEvents: () => Stream.empty,
+    handleSessionUpdate: (handler: SessionUpdateHandler) =>
+      Effect.sync(() => {
+        handlers.push(handler);
+      }),
     getModeState: Effect.succeed({ currentModeId: modeId, availableModes: [] }),
     prompt,
   };
@@ -57,10 +70,9 @@ describe("withCommandCodeTurnGuards", () => {
     Effect.gen(function* () {
       const fake = makeFakeRuntime("default");
       const guarded = yield* withCommandCodeTurnGuards(fake.runtime, {});
-      fake.state.deliver = () => Stream.runDrain(guarded.getEvents());
-      fake.state.events = Array.from({ length: COMMAND_CODE_LOOP_THRESHOLD }, (_, index) =>
+      fake.state.updates = Array.from({ length: COMMAND_CODE_LOOP_THRESHOLD }, (_, index) =>
         repeatedToolCall(index),
-      );
+      ).flat();
 
       const looped = yield* Effect.exit(guarded.prompt({ prompt: [text("go")] }));
       expect(Exit.isFailure(looped)).toBe(true);
@@ -70,7 +82,7 @@ describe("withCommandCodeTurnGuards", () => {
       yield* Effect.yieldNow;
       expect(fake.state.cancels).toBe(1);
 
-      fake.state.events = [repeatedToolCall(100)];
+      fake.state.updates = repeatedToolCall(100);
       const next = yield* guarded.prompt({ prompt: [text("again")] });
       expect(next.stopReason).toBe("end_turn");
     }),

@@ -326,12 +326,12 @@ function SkillsPanel({
         if (action === "remove") {
           const result = await removeSkill({ environmentId: id, input });
           return result._tag === "Failure"
-            ? `${label}: ${formatEnvironmentQueryError(result.cause)}`
+            ? `${label}: ${formatEnvironmentQueryError(result.cause, messages)}`
             : null;
         }
         const result = await updateSkill({ environmentId: id, input });
         if (result._tag === "Failure")
-          return `${label}: ${formatEnvironmentQueryError(result.cause)}`;
+          return `${label}: ${formatEnvironmentQueryError(result.cause, messages)}`;
         // The CLI reports a skill it couldn't reinstall as a result, not an error.
         const failed = result.value.outcomes.find((outcome) => outcome.status !== "installed");
         return failed === undefined ? null : `${label}: ${failed.error ?? failed.status}`;
@@ -462,7 +462,7 @@ function SkillsPanel({
     const bundle = await exportSkill({ environmentId: from, input: { name, target: level } });
     if (bundle._tag === "Failure") {
       setSkillActionError(
-        gt`Couldn't copy ${{ name }} from ${{ environment: environmentLabel(from) }}: ${{ error: formatEnvironmentQueryError(bundle.cause) }}`,
+        gt`Couldn't copy ${{ name }} from ${{ environment: environmentLabel(from) }}: ${{ error: formatEnvironmentQueryError(bundle.cause, messages) }}`,
       );
       doneSyncing(name);
       return;
@@ -481,7 +481,7 @@ function SkillsPanel({
           },
         });
         return result._tag === "Failure"
-          ? `${environment.label}: ${formatEnvironmentQueryError(result.cause)}`
+          ? `${environment.label}: ${formatEnvironmentQueryError(result.cause, messages)}`
           : null;
       }),
     );
